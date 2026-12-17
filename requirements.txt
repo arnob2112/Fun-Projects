@@ -7,6 +7,10 @@ pyjokes
 pygame
 python-docx
 docx2pdf
+qrcode
+flask
+django-qrcode
+opencv-python
 
 # for DS and Ml
 numpy
