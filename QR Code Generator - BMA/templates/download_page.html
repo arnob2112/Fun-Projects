@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="../static/styles/home.css">
+  <title>PDF Download</title>
+</head>
+<body>
+<div class="container">
+  <div class="form-container">
+  
+  <form action="{{ url_for('download') }}" method="POST">
+    <h1>Click to Start Downloading</h1>
+    <input type="hidden" name="name" value="{{ name }}">
+    <input type="submit" value="Download PDF" id="button">
+  </form>
+  <!-- <a href="{{ url_for('download') }}">
+  </a> -->
+
+  </div>
+</div>
+
+
+  <!-- <script>
+    window.onload = function () {
+      const link = document.createElement("a");
+      link.href = "D:/Projects%20-%20Programing/Fun/PDF%20Download/Bubble%20Sort.pdf";
+      link.download = "bubble.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    };
+  </script>   -->
+
+</body>
+</html>

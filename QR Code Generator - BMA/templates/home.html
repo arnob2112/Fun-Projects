@@ -1,0 +1,56 @@
+<head>
+    <title>QR Code - BMA PT</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='Icons/military-hat.ico') }}">
+    <link rel="stylesheet" type="text/css" href="../static/styles/home.css">
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="form-container">
+          <form id="qrForm" action="/" method="POST" enctype="multipart/form-data">
+            <h1>QR CODE GENERATOR - BMA</h1>
+            <!-- <label> Name: </label> -->
+            <input required type="text" name="name" placeholder="Name"> <br>
+            <!-- <label> OC Number: </label> -->
+            <input required type="text" name="oc_number" placeholder="OC Number"> <br>
+            <input required type="text" name="platoon" placeholder="Platoon"> <br>
+            <!-- <label> Info - QR Code: </label> -->
+            <textarea id="data" name="data" placeholder="Info - QR Code">{{info}}</textarea> <br>
+
+<!--            <label>Enter data directly:</label>-->
+<!--            <input type="text" id="data" name="data">-->
+
+            <p>OR</p> <br>
+
+
+<label>Upload QR code picture:</label>
+
+<div class="upload-row">
+    <input type="file" id="qr_image" name="qr_image"
+           accept="image/*" capture="environment">
+
+    <a href="/webcam">
+        <button type="button" class="webcam-btn">Webcam</button>
+    </a>
+</div>
+
+            <input type="submit" value="Submit" id="button">
+          </form>
+        <script>
+            document.getElementById("qrForm").addEventListener("submit", function(event) {
+                const data = document.getElementById("data").value.trim();
+                const image = document.getElementById("qr_image").files.length;
+
+                if (!data && !image) {
+                    event.preventDefault();
+                    alert("Please enter data or provide a QR code picture.");
+                }
+            });
+        </script>
+        </div>
+
+    </div>
+
+</body>
+
